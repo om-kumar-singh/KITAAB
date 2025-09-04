@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitaab</title>
+    <link rel="icon" href="C:\xampp\htdocs\project_db\bok.jpg">
+    <link rel="stylesheet" href="stylelog.css">
+</head>
+<body>
+    <div class="head">
+        <h2>Kitaab</h2>
+        <div class="logo"><img src="bok.jpg"></div>
+    </div>
+   <!-- Modal -->
+   <div id="myModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>Hi</p>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <a href="#" class="active" onclick="showSection('home')">Home</a>
+        <a href="#" onclick="showSection('account')">Account</a>
+        <a href="#" onclick="showSection('cart')">Cart</a>
+    </div>
+    <div class="home">
+    <div class="home-content">
+        <?php
+        // Query to fetch product details from the database
+        $sql_products = "SELECT * FROM products";
+        $result_products = $conn->query($sql_products);
+
+        // Check if products exist
+        if ($result_products->num_rows > 0) {
+            // Fetch and display product details
+            while ($row_product = $result_products->fetch_assoc()) {
+                // Display product image and details
+                echo '<div class="item">';
+                echo '<div class="product-image"><img src="' . $row_product['image_url'] . '"></div>';
+                echo '<div class="product-details">';
+                echo '<h3>' . $row_product['name'] . '</h3>';
+                echo '<p>Price: $' . $row_product['price'] . '</p>';
+                echo '<p>Description: ' . $row_product['description'] . '</p>';
+                echo '<button class="add-to-cart" onclick="addToCart(' . $row_product['product_id'] . ', \'' . $row_product['name'] . '\', ' . $row_product['price'] . ')">Add to Cart</button>';
+                echo '</div>'; // Close product-details div
+                echo '</div>'; // Close item div
+            }
+        } else {
+            // If no products found, display a message
+            echo "No products available.";
+        }
+        ?>
+    </div>
+</div>
+
+    <div class="account" style="display: none;">
+        <div class="acc-details">
+            <?php 
+            if (!empty($user_details)) {
+                // Display all user details except userid
+                foreach ($user_details as $key => $value) {
+                    echo ucfirst($key) . "  : " . $value . "<br>"; // Display key-value pair
+                }
+            } else {
+                echo "User details not found."; // Display if user details not found
+            }
+            ?>
+        </div>
+        <div class="account-buttons">
+            <button id="updateBtn">Update</button>
+            <button>Delete</button>
+        </div>
+    </div>
+
+    <div class="cart hidden">
+        <div id="cart"></div>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>
+
+<?php
+// Close the database connection
+$conn->close();
+?>

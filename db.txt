@@ -1,0 +1,78 @@
+-- User table
+CREATE TABLE User (
+    UserID INT AUTO_INCREMENT PRIMARY KEY,
+    Name VARCHAR(255) NOT NULL,
+    Email VARCHAR(255) NOT NULL,
+    Password VARCHAR(255) NOT NULL,
+    Address TEXT NOT NULL,
+    Phone VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE products (
+    product_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    description TEXT,
+    image_url VARCHAR(255)
+);
+
+
+
+CREATE TABLE cart (
+    cart_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    Email VARCHAR(255) NOT NULL,
+    product_id INT NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES User(UserID),
+    FOREIGN KEY (Email) REFERENCES User(Email),
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);
+
+CREATE TABLE orders (
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    Email VARCHAR(255) NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    total_price DECIMAL(10, 2) NOT NULL,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES User(UserID),
+    FOREIGN KEY (Email) REFERENCES User(Email),
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);
+
+
+
+
+
+-- Login table
+CREATE TABLE login (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
+Entities:
+User: Represents users of the e-commerce website. Each user has a unique UserID.
+Book: Represents books available for sale. Each book has a unique BookID.
+Order: Represents orders placed by users. Each order has a unique OrderID.
+OrderItem: Represents individual items within an order. Each order item has a unique OrderItemID.
+
+Attributes:
+User: Contains attributes such as Name, Email, Password, Address, and Phone.
+Book: Contains attributes such as Title, Author, ISBN, Price, Description, and StockQuantity.
+Order: Contains attributes such as UserID (foreign key referencing User), OrderDate, and TotalAmount.
+OrderItem: Contains attributes such as OrderID (foreign key referencing Order), BookID (foreign key referencing Book), Quantity, and Price.
+
+Relationships:
+User-Order: Represents the relationship between users and orders. Each user can place multiple orders, but each order belongs to exactly one user (one-to-many relationship).
+Order-OrderItem: Represents the relationship between orders and order items. Each order can contain multiple order items, but each order item belongs to exactly one order (one-to-many relationship).
+Book-OrderItem: Represents the relationship between books and order items. Each book can appear in multiple order items, and each order item is associated with exactly one book (one-to-many relationship).
+
+
+
